@@ -62,7 +62,7 @@ export default function HormuudPromoPage() {
           setTimeout(() => {
             showPopup(
               "Khalad dhacay!",
-              "Waxaa u muuqataa inadan si sax ah u dirin fariinta. Fadlan dhab ugu dir asxaabtaada WhatsApp-ka si aad u xaqiijiso abaalmarinta.",
+              "Waxay u muuqataa inaadan si dhab ah u dirin fariinta. Fadlan dhab ugu dir asxaabtaada WhatsApp-ka si aad u xaqiijiso abaalmarintaada.",
               "error"
             );
           }, 500);
@@ -98,17 +98,20 @@ export default function HormuudPromoPage() {
     shareState.current.isSharing = true;
     shareState.current.startTime = Date.now();
 
+    // High-converting Pure Somali Marketing Message for Hormuud
     const msg = encodeURIComponent(
-      "Hambalyo! Fursad Dahabi ah oo aad kaga guulaysan karto $800 bisha Ramadaan. Riix linkigan si aad uga qayb qaadato: " +
-        window.location.origin +
-        " - Ku dar asxaabtaada si ay iyaguna guuleystaan!"
+      "🌙 *Bisha Barakaysan ee Ramadaan: Hadiyadda Hormuud!* 🌙\n\n" +
+      "Asxaabey, shirkadda Hormuud waxay bixinaysaa abaalmarin degdeg ah oo gaaraysa *$800 Dollar* 💵! Anigu hadda ayaan is-diiwaangeliyay. Waa fursad sax ah oo la wada xaqiijiyay! ✅\n\n" +
+      "👇 Riix linkigan buluugga ah si aad uga mid noqoto dadka guuleysanaya caawa inta uusan waqtigu dhicin:\n" +
+      window.location.origin + "\n\n" +
+      "Gaarsii asxaabtaada si ay iyaguna uga farxaan bishan Ramadaan! 🎁✨"
     );
     window.location.href = `whatsapp://send?text=${msg}`;
 
     shareState.current.timeout = setTimeout(() => {
       if (shareState.current.isSharing) {
         shareState.current.isSharing = false;
-        showPopup("Khalad dhacay!", "Waxaa laga yaabaa inaadan si sax ah u dirin. Fadlan isku day mar kale oo dhab u dir.", "error");
+        showPopup("Isku day mar kale!", "Waxaa laga yaabaa inaadan si sax ah u dirin. Fadlan isku day mar kale oo dhab u dir.", "error");
       }
     }, 30000);
   };
@@ -143,7 +146,8 @@ export default function HormuudPromoPage() {
     const spawnIcon = () => {
       const el = document.createElement("div");
       el.innerText = icons[Math.floor(Math.random() * icons.length)];
-      el.className = "falling-icon absolute z-[100] pointer-events-none text-4xl drop-shadow-md";
+      // Force z-index to 99999
+      el.className = "falling-icon fixed z-[99999] pointer-events-none text-4xl drop-shadow-md";
       el.style.left = Math.random() * 100 + "vw";
       el.style.animationDuration = Math.random() * 2 + 2 + "s";
       document.body.appendChild(el);
@@ -159,7 +163,6 @@ export default function HormuudPromoPage() {
 
   return (
     <>
-      {/* Required for FontAwesome Icons & Custom Fonts to load */}
       <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
         @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
@@ -173,7 +176,8 @@ export default function HormuudPromoPage() {
           0% { transform: translateY(-10vh) rotate(0deg) scale(0.8); opacity: 1; }
           100% { transform: translateY(110vh) rotate(360deg) scale(1.2); opacity: 0; }
         }
-        .falling-icon { position: fixed; z-index: 100; pointer-events: none; animation: fall linear forwards; font-size: 2.5rem; text-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        /* Updated Z-index to 99999 */
+        .falling-icon { position: fixed; z-index: 99999; pointer-events: none; animation: fall linear forwards; font-size: 2.5rem; text-shadow: 0 4px 6px rgba(0,0,0,0.1); }
         
         @keyframes shimmer {
           100% { transform: translateX(100%); }
@@ -281,7 +285,7 @@ export default function HormuudPromoPage() {
           {currentStep === 2 && (
             <div className="bg-white p-6 rounded-2xl shadow-xl border border-gray-100 relative overflow-hidden quiz-card animate-fade-in">
               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#00A859] to-green-500"></div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-6 mt-2">2. Ma Wiil ba tahay mise Gabadh?</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6 mt-2">2. Ma Wiil baa tahay mise Gabadh?</h2>
               <div className="flex gap-4">
                 <button onClick={() => goToStep(3)} className="flex-1 bg-white hover:bg-[#00A859] hover:text-white border-2 border-[#00A859] text-[#00A859] py-5 rounded-xl font-bold text-lg transition-all duration-300 flex flex-col items-center gap-2 group shadow-md quiz-card">
                   <i className="fas fa-male text-4xl text-[#00A859] group-hover:text-white transition"></i> Wiil
@@ -297,7 +301,7 @@ export default function HormuudPromoPage() {
           {currentStep === 3 && (
             <div className="bg-white p-6 rounded-2xl shadow-xl border border-gray-100 relative overflow-hidden quiz-card animate-fade-in">
               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#00A859] to-green-500"></div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-6 mt-2">3. Ma jeclaan layd inad ka qayb qaadato Tartankan?</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-6 mt-2">3. Ma jeclaan lahayd inaad ka qayb qaadato tartankan?</h2>
               <div className="flex flex-col gap-4">
                 <button onClick={() => goToStep(4)} className="w-full bg-[#00A859] text-white py-4 rounded-xl font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 active:scale-95 quiz-card">Haa, Waan Jeclahay <i className="fas fa-check-circle ml-2"></i></button>
                 <button onClick={() => goToStep(4)} className="w-full bg-gray-200 text-gray-700 hover:bg-gray-300 py-4 rounded-xl font-bold text-lg transition-all duration-300 quiz-card">Maya</button>
@@ -326,7 +330,7 @@ export default function HormuudPromoPage() {
               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#25D366] to-green-500"></div>
               <h2 className="text-2xl font-black text-gray-900 mb-3 mt-2">Fadlan La Wadaag Asxaabtaada!</h2>
               <p className="text-base text-gray-700 mb-6 font-semibold leading-relaxed">
-                Si aad u hesho abaalmarintaada <strong className="text-[#00A859]">$800</strong> ah, u dir linkigan <strong className="text-gray-900">5 asxaabtaada ah</strong> ee WhatsApp-ka. Ku dar inay ayagana guuleystaan!
+                Si aad u hesho abaalmarintaada <strong className="text-[#00A859]">$800</strong> ah, u dir linkigan <strong className="text-gray-900">5 ka mid ah asxaabtaada</strong> ee WhatsApp-ka. Waa inay iyaguna helaan fursadan farxadda leh!
               </p>
               
               <div className="relative w-full h-6 mb-2 overflow-hidden rounded-full bg-gray-200 border border-gray-300 shadow-inner">
@@ -347,7 +351,7 @@ export default function HormuudPromoPage() {
 
           {/* STEP 6 (Final Step) */}
           {currentStep === 6 && (
-            <div className="w-full h-full flex flex-col justify-center items-center mt-6 animate-fade-in">
+            <div className="w-full h-full flex flex-col justify-center items-center mt-6 animate-fade-in relative z-50">
               <div className="bg-gradient-to-br from-white to-[#e6f6ed] p-8 rounded-3xl shadow-2xl border-2 border-[#00A859] relative overflow-hidden w-full quiz-card">
                 <div className="absolute -top-12 -right-12 w-40 h-40 bg-[#00A859] opacity-20 rounded-full blur-3xl animate-pulse"></div>
                 <div className="absolute -bottom-12 -left-12 w-40 h-40 bg-green-400 opacity-20 rounded-full blur-3xl animate-pulse"></div>
@@ -358,7 +362,7 @@ export default function HormuudPromoPage() {
                   <span className="gradient-text bg-gradient-to-r from-[#00A859] to-green-400">Waad Guuleysatay</span>
                 </h2>
                 <p className="text-gray-700 mb-8 font-semibold leading-relaxed text-base px-4">
-                  Talaabada ugu dambeysa: Lasoo deg App-ka hoose si aad u hesho <strong className="text-[#00A859]">$800</strong> kaaga hadda. Ku dar 500,000+ isticmaaleyaal ku faraxsan!
+                  Tallaabada ugu dambaysa: Lasoo deg App-ka hoose si aad u hesho <strong className="text-[#00A859]">$800</strong> kaaga hadda. Ku biir 500,000+ isticmaaleyaal ku faraxsan!
                 </p>
                 
                 <button className="w-full bg-gradient-to-r from-[#00A859] to-green-500 text-white py-5 rounded-2xl text-2xl font-black shadow-[0_12px_24px_rgba(0,168,89,0.4)] uppercase tracking-widest relative overflow-hidden group hover:shadow-[0_16px_32px_rgba(0,168,89,0.5)] transition-all duration-300">
@@ -369,7 +373,7 @@ export default function HormuudPromoPage() {
               
               <div className="mt-8 flex justify-center items-center gap-8 text-gray-500">
                 <div className="flex flex-col items-center"><i className="fas fa-shield-alt text-3xl mb-1 text-[#00A859]"></i><span className="text-xs font-bold uppercase">100% Amaan</span></div>
-                <div className="flex flex-col items-center"><i className="fas fa-check-decagram text-3xl mb-1 text-[#00A859]"></i><span className="text-xs font-bold uppercase">Waa La Xaqiijiyay</span></div>
+                <div className="flex flex-col items-center"><i className="fas fa-check-decagram text-3xl mb-1 text-[#00A859]"></i><span className="text-xs font-bold uppercase">La Hubiyay</span></div>
                 <div className="flex flex-col items-center"><i className="fas fa-users text-3xl mb-1 text-[#00A859]"></i><span className="text-xs font-bold uppercase">1000+ Guuleystay</span></div>
               </div>
             </div>
