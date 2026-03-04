@@ -1,64 +1,38 @@
 import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yourdomain.com"),
-
   title: {
-    default: "ramadan Promo - Share & Win Rewards 🎁",
+    default: "ramadan Promo - Share & Win 🎁",
     template: "%s | Hormuud Promo",
   },
-
   description:
-    "Join the Hormuud Promo campaign. Share with friends, unlock steps, and win exciting rewards instantly.",
-
-  keywords: [
-    "Hormuud",
-    "Hormuud promo",
-    "Somalia promo",
-    "Share and win",
-    "Rewards campaign",
-    "Mobile promotion",
-  ],
-
-  authors: [{ name: "Hormuud Promo Team" }],
-
-  creator: "Hormuud Promo",
-  publisher: "Hormuud Promo",
-
-  openGraph: {
-    title: "Hormuud Promo - Share & Win Rewards 🎁",
-    description:
-      "Share the app, unlock levels, and win rewards. Join the campaign now!",
-    url: "https://yourdomain.com",
-    siteName: "Hormuud Promo",
-    images: [
-      {
-        url: "/og-image.jpg", // put this image inside /public
-        width: 1200,
-        height: 630,
-        alt: "Hormuud Promo Campaign",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "Hormuud Promo - Share & Win 🎁",
-    description:
-      "Join the promo campaign and unlock rewards by sharing with friends.",
-    images: ["/og-image.jpg"],
-  },
-
-  robots: {
-    index: true,
-    follow: true,
-  },
-
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
+    "Join the Hormuud Promo campaign. Share with friends and unlock rewards.",
 };
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        {children}
+      </body>
+    </html>
+  );
+}
