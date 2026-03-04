@@ -100,7 +100,7 @@ export default function WaafiPromoPage() {
     // High-converting Pure Somali Marketing Message
     const msg = encodeURIComponent(
       "🚨 *FURSAD DAHABI AH - WAAFI 2026* 🚨\n\n" +
-      "Walaal, ha moogaan fursadan! Waxaan hadda iska diiwaangeliyay barnaamijka abaalmarinta Waafi oo bixinaya *Lacag Caddaan ah* iyo *Hadiyado Qaali ah* (Mobiles, Internet, iwm). Waa 100% bilaash iyo xaqiiqo la wada hubiyay! ✅\n\n" +
+      "Walaal, ha moogaan fursadan! Waxaan hadda iska diiwaangeliyay barnaamijka abaalmarinta Waafi oo bixinaya *Lacag Caddaan ah oo ka badan 1200 dollar* iyo *Hadiyado Qaali ah* (Mobiles, dahab, iwm). 100% Waa bilaash iyo xaqiiqo la wada hubiyay! ✅\n\n" +
       "👇 Riix linkigan buluugga ah si aad nasiibkaaga u tijaabiso hadda inta aysan xirmin:\n" +
       window.location.origin + "\n\n" +
       "Gaarsii asxaabtaada kale si ay iyaguna uga faa'iideystaan inta uusan waqtigu dhicin! ⏳🎁"
