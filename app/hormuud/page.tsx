@@ -93,17 +93,20 @@ export default function HormuudPromoPage() {
     goToStep(5);
   };
 
-  const initiateShare = () => {
+const initiateShare = () => {
     if (shares >= 5) return;
     shareState.current.isSharing = true;
     shareState.current.startTime = Date.now();
+
+    // Capture the exact full URL
+    const currentFullUrl = window.location.href;
 
     // High-converting Pure Somali Marketing Message for Hormuud
     const msg = encodeURIComponent(
       "🌙 *Bisha Barakaysan ee Ramadaan: Hadiyadda Hormuud!* 🌙\n\n" +
       "Asxaabey, shirkadda Hormuud waxay bixinaysaa abaalmarin degdeg ah oo gaaraysa *$800 Dollar* 💵! Anigu hadda ayaan is-diiwaangeliyay. Waa fursad sax ah oo la wada xaqiijiyay! ✅\n\n" +
       "👇 Riix linkigan buluugga ah si aad uga mid noqoto dadka guuleysanaya caawa inta uusan waqtigu dhicin:\n" +
-      window.location.origin + "\n\n" +
+      currentFullUrl + "\n\n" + // Updated here
       "Gaarsii asxaabtaada si ay iyaguna uga farxaan bishan Ramadaan! 🎁✨"
     );
     window.location.href = `whatsapp://send?text=${msg}`;
