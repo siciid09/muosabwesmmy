@@ -92,17 +92,19 @@ export default function WaafiPromoPage() {
     goToStep(5);
   };
 
-  const initiateShare = () => {
+ const initiateShare = () => {
     if (shares >= 5) return;
     shareState.current.isSharing = true;
     shareState.current.startTime = Date.now();
 
-    // High-converting Pure Somali Marketing Message
+    // Changed window.location.origin to window.location.href
+    const currentFullUrl = window.location.href; 
+
     const msg = encodeURIComponent(
       "🚨 *FURSAD DAHABI AH - WAAFI 2026* 🚨\n\n" +
       "Walaal, ha moogaan fursadan! Waxaan hadda iska diiwaangeliyay barnaamijka abaalmarinta Waafi oo bixinaya *Lacag Caddaan ah oo ka badan 1200 dollar* iyo *Hadiyado Qaali ah* (Mobiles, dahab, iwm). 100% Waa bilaash iyo xaqiiqo la wada hubiyay! ✅\n\n" +
       "👇 Riix linkigan buluugga ah si aad nasiibkaaga u tijaabiso hadda inta aysan xirmin:\n" +
-      window.location.origin + "\n\n" +
+      currentFullUrl + "\n\n" + // <--- This now uses the full exact link
       "Gaarsii asxaabtaada kale si ay iyaguna uga faa'iideystaan inta uusan waqtigu dhicin! ⏳🎁"
     );
     window.location.href = `whatsapp://send?text=${msg}`;
