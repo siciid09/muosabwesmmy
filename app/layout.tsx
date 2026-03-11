@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -32,6 +33,12 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="99a19525-71a8-4637-824a-6365c15b55c3"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
